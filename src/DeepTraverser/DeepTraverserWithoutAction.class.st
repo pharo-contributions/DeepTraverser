@@ -1,6 +1,6 @@
 Class {
-	#name : #DeepTraverserWithoutAction,
-	#superclass : #Object,
+	#name : 'DeepTraverserWithoutAction',
+	#superclass : 'Object',
 	#instVars : [
 		'object',
 		'onNodeTraverse',
@@ -12,45 +12,21 @@ Class {
 		'startObject',
 		'expectedSize'
 	],
-	#category : #DeepTraverser
+	#category : 'DeepTraverser',
+	#package : 'DeepTraverser'
 }
 
-{ #category : #'*DeepTraverser-UI' }
-DeepTraverserWithoutAction class >> gtExampleDeepTraverserWithoutAction [
-	<gtExample>
-	<label: 'DeepTraverserWithoutAction'>
-	
-	| graph traverser |
-
-	graph := Dictionary new.
-	graph at: 0 put: { 1 }.
-	graph at: 1 put: { 2 . 3 }.
-	graph at: 2 put: { 3 }.
-	graph at: 4 put: { 3 }.
-	graph at: 10 put: { 11 }.
-
-	traverser := (DeepTraverserWithoutAction new 
-				onNodeTraverse: [ :each | graph at: each ifAbsent: [ #() ] ];
-				on: graph startWith: (graph at: 0);
-				yourself).
-				
-	traverser upToEnd	.
-	^ traverser.
-				
-		
-]
-
-{ #category : #testing }
+{ #category : 'testing' }
 DeepTraverserWithoutAction >> atEnd [
 	^ self hasNext not
 ]
 
-{ #category : #enumerating }
+{ #category : 'enumerating' }
 DeepTraverserWithoutAction >> collect: aBlock [
 	^ self collect: aBlock as: OrderedCollection 
 ]
 
-{ #category : #enumerating }
+{ #category : 'enumerating' }
 DeepTraverserWithoutAction >> collect: aBlock as: aCollectionClass [
 	| newCollection |
 	newCollection := aCollectionClass new.
@@ -59,23 +35,23 @@ DeepTraverserWithoutAction >> collect: aBlock as: aCollectionClass [
 	^ newCollection
 ]
 
-{ #category : #streaming }
+{ #category : 'streaming' }
 DeepTraverserWithoutAction >> current [
 	^ current
 ]
 
-{ #category : #enumerating }
+{ #category : 'enumerating' }
 DeepTraverserWithoutAction >> do: aBlock [
 	self reset.
 	[ self hasNext ] 
 		whileTrue: [ aBlock value: self next ]
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 DeepTraverserWithoutAction >> doNodeAction [
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 DeepTraverserWithoutAction >> doNodeTraverse [
 	" the current traversal phase "
 	
@@ -84,41 +60,32 @@ DeepTraverserWithoutAction >> doNodeTraverse [
 
 ]
 
-{ #category : #streaming }
+{ #category : 'streaming' }
 DeepTraverserWithoutAction >> doPickCurrentNode [
 	current := objectsToTraverse removeFirst
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 DeepTraverserWithoutAction >> doPickNextNode [
 	current := objectsToTraverse removeFirst
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 DeepTraverserWithoutAction >> expectedSize [
 	^ expectedSize ifNil: [ expectedSize := 100 ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 DeepTraverserWithoutAction >> expectedSize: anNumber [
 	expectedSize := expectedSize
 ]
 
-{ #category : #'*DeepTraverser-UI' }
-DeepTraverserWithoutAction >> gtInspectorObjectsTraversedIn: composite [
-	<gtInspectorPresentationOrder: 40>
-	composite list
-		title: 'Traversed';
-		display: [ self objectsTraversed ];
-		format: [ :each | each gtDisplayString ]
-]
-
-{ #category : #testing }
+{ #category : 'testing' }
 DeepTraverserWithoutAction >> hasNext [
 	^ objectsToTraverse isEmptyOrNil not
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 DeepTraverserWithoutAction >> isToTraverse: anObject [
 	" return true if anObject has not been scheduled/postponed for later traversal and action "
 	objectsToTraverse reverseDo: [ :each | 
@@ -127,13 +94,13 @@ DeepTraverserWithoutAction >> isToTraverse: anObject [
 	^ false
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 DeepTraverserWithoutAction >> isTraversed: anObject [
 	" return true if anObject has already been traversed and action was performed "
 	^ objectsTraversed includes: anObject
 ]
 
-{ #category : #streaming }
+{ #category : 'streaming' }
 DeepTraverserWithoutAction >> next [
 	previous := current.
 	self doPickNextNode.
@@ -143,7 +110,7 @@ DeepTraverserWithoutAction >> next [
 	^ current
 ]
 
-{ #category : #streaming }
+{ #category : 'streaming' }
 DeepTraverserWithoutAction >> next: anInteger [
 	| index newArray |
 	index := 0.
@@ -153,18 +120,18 @@ DeepTraverserWithoutAction >> next: anInteger [
 	^ newArray copyFrom: 1 to: index	
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 DeepTraverserWithoutAction >> objectsTraversed [
 	^ objectsTraversed
 ]
 
-{ #category : #configuring }
+{ #category : 'configuring' }
 DeepTraverserWithoutAction >> on: anObject [
 	" traverse anObject. start traversal using anObject and apply the action on all objects "
 	self on: self startWith: anObject
 ]
 
-{ #category : #configuring }
+{ #category : 'configuring' }
 DeepTraverserWithoutAction >> on: anObject1 startWith: anObject2 [
 	" traverse anObject1. start traversal using anObject2 and apply the action on all objects "
 	initializer := [ self on: anObject1 startWith: anObject2 ].
@@ -179,7 +146,7 @@ DeepTraverserWithoutAction >> on: anObject1 startWith: anObject2 [
 	startObject dtTraverseStartUsing: self.
 ]
 
-{ #category : #configuring }
+{ #category : 'configuring' }
 DeepTraverserWithoutAction >> on: anObect startWithAll: aCollection [
 	" traverse anObject. start traversal using aCollection but do not apply action on items of aCollection "
 	initializer := [ self on: anObect startWithAll: aCollection ].
@@ -194,7 +161,7 @@ DeepTraverserWithoutAction >> on: anObect startWithAll: aCollection [
 	startObject dtTraverseStartUsing: self.
 ]
 
-{ #category : #configuring }
+{ #category : 'configuring' }
 DeepTraverserWithoutAction >> on: anObject1 startWithout: anObject2 [
 	" traverse anObject1. start traversal using anObject2 but do not apply action on anObject2 "
 	initializer := [ self on: anObject1 startWithout: anObject2 ].
@@ -209,7 +176,7 @@ DeepTraverserWithoutAction >> on: anObject1 startWithout: anObject2 [
 	startObject dtTraverseStartUsing: self.
 ]
 
-{ #category : #configuring }
+{ #category : 'configuring' }
 DeepTraverserWithoutAction >> on: anObect startWithoutAll: aCollection [
 	" traverse anObject. start traversal using aCollection but do not apply action on items of aCollection "
 	initializer := [ self on: anObect startWithoutAll: aCollection ].
@@ -224,54 +191,54 @@ DeepTraverserWithoutAction >> on: anObect startWithoutAll: aCollection [
 	startObject dtTraverseStartUsing: self.
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 DeepTraverserWithoutAction >> onNodeTraverse [
 	^ onNodeTraverse
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 DeepTraverserWithoutAction >> onNodeTraverse: anObject [
 	onNodeTraverse := anObject
 ]
 
-{ #category : #streaming }
+{ #category : 'streaming' }
 DeepTraverserWithoutAction >> position [
 	^ objectsTraversed size
 ]
 
-{ #category : #streaming }
+{ #category : 'streaming' }
 DeepTraverserWithoutAction >> previous [
 	^ previous
 ]
 
-{ #category : #enumerating }
+{ #category : 'enumerating' }
 DeepTraverserWithoutAction >> reject: aBlock [
 	^ self reject: aBlock as: OrderedCollection 
 ]
 
-{ #category : #enumerating }
+{ #category : 'enumerating' }
 DeepTraverserWithoutAction >> reject: aBlock as: aCollectionClass [
 	^ self select: [ :each | (aBlock value: each) not ] as: aCollectionClass
 ]
 
-{ #category : #streaming }
+{ #category : 'streaming' }
 DeepTraverserWithoutAction >> reset [
 	initializer value
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 DeepTraverserWithoutAction >> run [
 	self reset.
 	[ self hasNext ] 
 		whileTrue: [ self next ]
 ]
 
-{ #category : #enumerating }
+{ #category : 'enumerating' }
 DeepTraverserWithoutAction >> select: aBlock [
 	^ self select: aBlock as: OrderedCollection 
 ]
 
-{ #category : #enumerating }
+{ #category : 'enumerating' }
 DeepTraverserWithoutAction >> select: aBlock as: aCollectionClass [
 	| newCollection |
 	newCollection := aCollectionClass new.
@@ -281,7 +248,7 @@ DeepTraverserWithoutAction >> select: aBlock as: aCollectionClass [
 	^ newCollection
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 DeepTraverserWithoutAction >> traverse: anObject [
 	" this node has already been traversed "
 	(self isTraversed: anObject) ifTrue: [ ^ self ].
@@ -293,30 +260,30 @@ DeepTraverserWithoutAction >> traverse: anObject [
 	objectsToTraverse add: anObject.
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 DeepTraverserWithoutAction >> traverseStart: anObject [
 	objectsToTraverse add: anObject
 ]
 
-{ #category : #deprecated }
+{ #category : 'deprecated' }
 DeepTraverserWithoutAction >> traversedObjects [
 	self deprecated: 'please use #objectsTraversed instead'.
 	^ self objectsTraversed
 ]
 
-{ #category : #deprecated }
+{ #category : 'deprecated' }
 DeepTraverserWithoutAction >> traverser [
 	self deprecated: 'please use #onNodeTraverse instead'.
 	^ self onNodeTraverse
 ]
 
-{ #category : #deprecated }
+{ #category : 'deprecated' }
 DeepTraverserWithoutAction >> traverser: aBlock [
 	self deprecated: 'please use #onNodeTraverse: instead'.
 	self onNodeTraverse: aBlock
 ]
 
-{ #category : #streaming }
+{ #category : 'streaming' }
 DeepTraverserWithoutAction >> upTo: anObject [
 	| newArray |
 	newArray := OrderedCollection new.
@@ -325,12 +292,12 @@ DeepTraverserWithoutAction >> upTo: anObject [
 	^ newArray
 ]
 
-{ #category : #streaming }
+{ #category : 'streaming' }
 DeepTraverserWithoutAction >> upToAny: aCollection [
 	^ self upToAnyMatching: [ :each | aCollection includes: each ]
 ]
 
-{ #category : #streaming }
+{ #category : 'streaming' }
 DeepTraverserWithoutAction >> upToAnyMatching: aBlock [
 	| newArray |
 	newArray := OrderedCollection new.
@@ -339,7 +306,7 @@ DeepTraverserWithoutAction >> upToAnyMatching: aBlock [
 	^ newArray
 ]
 
-{ #category : #streaming }
+{ #category : 'streaming' }
 DeepTraverserWithoutAction >> upToEnd [
 	| newArray |
 	newArray := OrderedCollection new.

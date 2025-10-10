@@ -1,27 +1,28 @@
 Class {
-	#name : #DeepTraverserWithoutEdges,
-	#superclass : #DeepTraverserWithoutAction,
+	#name : 'DeepTraverserWithoutEdges',
+	#superclass : 'DeepTraverserWithoutAction',
 	#instVars : [
 		'onPickNextAction',
 		'onNodeAction',
 		'isActionAppliedOnCurrent'
 	],
-	#category : #DeepTraverser
+	#category : 'DeepTraverser',
+	#package : 'DeepTraverser'
 }
 
-{ #category : #deprecated }
+{ #category : 'deprecated' }
 DeepTraverserWithoutEdges >> action [
 	self deprecated: 'please use #onNodeAction instead'.
 	^ self onNodeAction
 ]
 
-{ #category : #deprecated }
+{ #category : 'deprecated' }
 DeepTraverserWithoutEdges >> action: anAction [
 	self deprecated: 'please use #onNodeAction: instead'.
 	self onNodeAction: anAction
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 DeepTraverserWithoutEdges >> doNodeAction [
 	" the current action phase "
 	
@@ -32,18 +33,18 @@ DeepTraverserWithoutEdges >> doNodeAction [
 	onNodeAction dtAction: current using: self.
 ]
 
-{ #category : #streaming }
+{ #category : 'streaming' }
 DeepTraverserWithoutEdges >> doPickNextNode [
 	onPickNextAction value
 ]
 
-{ #category : #deprecated }
+{ #category : 'deprecated' }
 DeepTraverserWithoutEdges >> firstObjectAction: anAction [
 	self deprecated: 'please use one of the #on:* methods'.
 	
 ]
 
-{ #category : #configuring }
+{ #category : 'configuring' }
 DeepTraverserWithoutEdges >> on: anObject1 startWith: anObject2 [
 	super on: anObject1 startWith: anObject2.
 
@@ -52,7 +53,7 @@ DeepTraverserWithoutEdges >> on: anObject1 startWith: anObject2 [
 	isActionAppliedOnCurrent := true
 ]
 
-{ #category : #configuring }
+{ #category : 'configuring' }
 DeepTraverserWithoutEdges >> on: anObject startWithAll: aCollection [
 	super on: anObject startWithAll: aCollection.
 	
@@ -61,7 +62,7 @@ DeepTraverserWithoutEdges >> on: anObject startWithAll: aCollection [
 	isActionAppliedOnCurrent := true
 ]
 
-{ #category : #configuring }
+{ #category : 'configuring' }
 DeepTraverserWithoutEdges >> on: anObject1 startWithout: anObject2 [
 	super on: anObject1 startWithout: anObject2.
 
@@ -73,7 +74,7 @@ DeepTraverserWithoutEdges >> on: anObject1 startWithout: anObject2 [
 	isActionAppliedOnCurrent := nil
 ]
 
-{ #category : #configuring }
+{ #category : 'configuring' }
 DeepTraverserWithoutEdges >> on: anObect startWithoutAll: aCollection [
 	super on: anObect startWithoutAll: aCollection.
 	
@@ -85,17 +86,17 @@ DeepTraverserWithoutEdges >> on: anObect startWithoutAll: aCollection [
 	isActionAppliedOnCurrent := nil
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 DeepTraverserWithoutEdges >> onNodeAction [
 	^ onNodeAction
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 DeepTraverserWithoutEdges >> onNodeAction: anObject [
 	onNodeAction := anObject
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 DeepTraverserWithoutEdges >> traverse: anObject [
 	" this node has already been traversed "
 	(self isTraversed: anObject) ifTrue: [ ^ self ].

@@ -1,1 +1,1 @@
-Package { #name : #DeepTraverser }
+Package { #name : 'DeepTraverser' }

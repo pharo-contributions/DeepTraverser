@@ -1,14 +1,15 @@
 Class {
-	#name : #DeepTraverser,
-	#superclass : #DeepTraverserWithoutEdges,
+	#name : 'DeepTraverser',
+	#superclass : 'DeepTraverserWithoutEdges',
 	#instVars : [
 		'onEdgeAction',
 		'edgesToAction'
 	],
-	#category : #DeepTraverser
+	#category : 'DeepTraverser',
+	#package : 'DeepTraverser'
 }
 
-{ #category : #private }
+{ #category : 'private' }
 DeepTraverser >> doNodeAction [
 	" the current action phase "
 	
@@ -24,21 +25,21 @@ DeepTraverser >> doNodeAction [
 	
 ]
 
-{ #category : #configuring }
+{ #category : 'configuring' }
 DeepTraverser >> on: anObject1 startWith: anObject2 [
 	super on: anObject1 startWith: anObject2.
 
 	edgesToAction := IdentityDictionary new: self expectedSize. " track edges until they are allowed to be consumed "
 ]
 
-{ #category : #configuring }
+{ #category : 'configuring' }
 DeepTraverser >> on: anObject startWithAll: aCollection [
 	super on: anObject startWithAll: aCollection.
 
 	edgesToAction := IdentityDictionary new: self expectedSize. " track edges until they are allowed to be consumed "
 ]
 
-{ #category : #configuring }
+{ #category : 'configuring' }
 DeepTraverser >> on: anObject1 startWithout: anObject2 [
 	super on: anObject1 startWithout: anObject2.
 
@@ -46,7 +47,7 @@ DeepTraverser >> on: anObject1 startWithout: anObject2 [
 
 ]
 
-{ #category : #configuring }
+{ #category : 'configuring' }
 DeepTraverser >> on: anObect startWithoutAll: aCollection [
 	super on: anObect startWithoutAll: aCollection.
 
@@ -54,17 +55,17 @@ DeepTraverser >> on: anObect startWithoutAll: aCollection [
 
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 DeepTraverser >> onEdgeAction [
 	^ onEdgeAction
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 DeepTraverser >> onEdgeAction: anObject [
 	onEdgeAction := anObject
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 DeepTraverser >> traverse: anObject [
 	" this node has already been traversed, but the edge still needs to be handled in the following action-phase "
 	(self isTraversed: anObject) ifTrue: [ 

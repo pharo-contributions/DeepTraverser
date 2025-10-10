@@ -1,6 +1,6 @@
-Extension { #name : #Object }
+Extension { #name : 'Object' }
 
-{ #category : #'*DeepTraverser' }
+{ #category : '*DeepTraverser' }
 Object >> deep: aTraversalBlock collect: aCollectBlock [
 	"traverses all objects starting with the receiver using aTraversalBlock, and
 	for each triggers aCollectBlock and adds it to the returned OrderedCollection.
@@ -16,7 +16,7 @@ Object >> deep: aTraversalBlock collect: aCollectBlock [
 		as: OrderedCollection
 ]
 
-{ #category : #'*DeepTraverser' }
+{ #category : '*DeepTraverser' }
 Object >> deep: aTraversalBlock collect: aCollectBlock as: aCollectionClass [
 	"traverses all objects starting with the receiver using aTraversalBlock, and
 	for each triggers aCollectBlock and adds it to the returned collection
@@ -36,7 +36,7 @@ Object >> deep: aTraversalBlock collect: aCollectBlock as: aCollectionClass [
 	^ result
 ]
 
-{ #category : #'*DeepTraverser' }
+{ #category : '*DeepTraverser' }
 Object >> deep: aTraversalBlock do: anObjectActionBlock [
 	"traverses all objects starting with the receiver using aTraversalBlock, and
 	for each triggers anObjectActionBlock.
@@ -53,12 +53,12 @@ Object >> deep: aTraversalBlock do: anObjectActionBlock [
 		yourself) run
 ]
 
-{ #category : #'*DeepTraverser' }
+{ #category : '*DeepTraverser' }
 Object >> deep: aTraversalBlock do: anObjectActionBlock edgesDo: aRelationBlock [
 	self deep: aTraversalBlock do: anObjectActionBlock relationDo: aRelationBlock
 ]
 
-{ #category : #'*DeepTraverser' }
+{ #category : '*DeepTraverser' }
 Object >> deep: aTraversalBlock do: anObjectActionBlock relationDo: aRelationBlock [
 	"traverses all objects starting with the receiver using aTraversalBlock, and
 	for each triggers anObjectActionBlock, and
@@ -78,13 +78,13 @@ Object >> deep: aTraversalBlock do: anObjectActionBlock relationDo: aRelationBlo
 		yourself) run
 ]
 
-{ #category : #'*DeepTraverser' }
+{ #category : '*DeepTraverser' }
 Object >> deep: aTraversalBlock edgesDo: anObjectEdgeActionBlock [
 
 	self deep: aTraversalBlock relationDo: anObjectEdgeActionBlock
 ]
 
-{ #category : #'*DeepTraverser' }
+{ #category : '*DeepTraverser' }
 Object >> deep: aTraversalBlock flatCollect: aCollectBlock [
 	"traverses all objects starting with the receiver using aTraversalBlock, and
 	for each triggers aCollectBlock and adds the objects from the collection
@@ -101,7 +101,7 @@ Object >> deep: aTraversalBlock flatCollect: aCollectBlock [
 		as: OrderedCollection
 ]
 
-{ #category : #'*DeepTraverser' }
+{ #category : '*DeepTraverser' }
 Object >> deep: aTraversalBlock flatCollect: aCollectBlock as: aCollectionClass [
 	"traverses all objects starting with the receiver using aTraversalBlock, and
 	for each triggers aCollectBlock and adds the objects from the collection
@@ -121,7 +121,7 @@ Object >> deep: aTraversalBlock flatCollect: aCollectBlock as: aCollectionClass 
 	^ result
 ]
 
-{ #category : #'*DeepTraverser' }
+{ #category : '*DeepTraverser' }
 Object >> deep: aTraversalBlock relationDo: anObjectEdgeActionBlock [
 
 	(DeepTraverser new 
@@ -131,7 +131,7 @@ Object >> deep: aTraversalBlock relationDo: anObjectEdgeActionBlock [
 		yourself) run
 ]
 
-{ #category : #'*DeepTraverser' }
+{ #category : '*DeepTraverser' }
 Object >> deep: aBlock1 select: aBlock2 [
 	^ self 
 		deep: aBlock1 
@@ -140,7 +140,7 @@ Object >> deep: aBlock1 select: aBlock2 [
 		as: OrderedCollection
 ]
 
-{ #category : #'*DeepTraverser' }
+{ #category : '*DeepTraverser' }
 Object >> deep: aBlock1 select: aBlock2 collect: aBlock3 as: aClass [
 	| result |
 	result := aClass new.
@@ -151,7 +151,7 @@ Object >> deep: aBlock1 select: aBlock2 collect: aBlock3 as: aClass [
 	^ result.
 ]
 
-{ #category : #'*DeepTraverser' }
+{ #category : '*DeepTraverser' }
 Object >> deepCollect: aTraversalBlock [
 	"traverses all objects starting with the receiver using aTraversalBlock, and
 	returns an OrderedCollection containing each traversed object.
@@ -164,7 +164,7 @@ Object >> deepCollect: aTraversalBlock [
 		collect: [ :each | each ]
 ]
 
-{ #category : #'*DeepTraverser' }
+{ #category : '*DeepTraverser' }
 Object >> deepCollect: aBlock as: aCollectionClass [
 	"traverses all objects starting with the receiver using aTraversalBlock, and
 	returns a aCollectionClass containing each traversed object.
@@ -178,7 +178,7 @@ Object >> deepCollect: aBlock as: aCollectionClass [
 		as: aCollectionClass
 ]
 
-{ #category : #'*DeepTraverser' }
+{ #category : '*DeepTraverser' }
 Object >> deepCollectAsSet: aBlock [
 	"traverses all objects starting with the receiver using aTraversalBlock, and
 	returns a Set containing each traversed object.
@@ -193,17 +193,17 @@ Object >> deepCollectAsSet: aBlock [
 	^ self deepCollect: aBlock as: Set
 ]
 
-{ #category : #'*DeepTraverser-private' }
+{ #category : '*DeepTraverser-private' }
 Object >> dtTraverseStartUsing: aStream [
 	aStream traverseStart: self
 ]
 
-{ #category : #'*DeepTraverser-private' }
+{ #category : '*DeepTraverser-private' }
 Object >> dtTraverseUsing: aStream [
 	aStream traverse: self
 ]
 
-{ #category : #'*DeepTraverser' }
+{ #category : '*DeepTraverser' }
 Object >> withDeep: aBlock1 collect: aBlock2 [
 	^ self 
 		withDeep: aBlock1 
@@ -211,7 +211,7 @@ Object >> withDeep: aBlock1 collect: aBlock2 [
 		as: OrderedCollection 
 ]
 
-{ #category : #'*DeepTraverser' }
+{ #category : '*DeepTraverser' }
 Object >> withDeep: aBlock1 collect: aBlock2 as: aClass [
 	| result |
 	result := aClass new.
@@ -221,7 +221,7 @@ Object >> withDeep: aBlock1 collect: aBlock2 as: aClass [
 	^ result.
 ]
 
-{ #category : #'*DeepTraverser' }
+{ #category : '*DeepTraverser' }
 Object >> withDeep: aTraversalBlock do: anObjectActionBlock [
 	"traverses all objects starting with and including the receiver using aTraversalBlock, and
 	for each triggers anObjectActionBlock.
@@ -238,13 +238,13 @@ Object >> withDeep: aTraversalBlock do: anObjectActionBlock [
 		yourself) run
 ]
 
-{ #category : #'*DeepTraverser' }
+{ #category : '*DeepTraverser' }
 Object >> withDeep: aTraversalBlock do: anObjectActionBlock edgesDo: aRelationBlock [
 	self withDeep: aTraversalBlock do: anObjectActionBlock relationDo: aRelationBlock
 
 ]
 
-{ #category : #'*DeepTraverser' }
+{ #category : '*DeepTraverser' }
 Object >> withDeep: aTraversalBlock do: anObjectActionBlock relationDo: aRelationBlock [
 	"traverses all objects starting with and including the receiver using aTraversalBlock, and
 	for each triggers anObjectActionBlock, and
@@ -264,13 +264,13 @@ Object >> withDeep: aTraversalBlock do: anObjectActionBlock relationDo: aRelatio
 		yourself) run
 ]
 
-{ #category : #'*DeepTraverser' }
+{ #category : '*DeepTraverser' }
 Object >> withDeep: aTraversalBlock edgesDo: anObjectEdgeActionBlock [
 
 	self withDeep: aTraversalBlock relationDo: anObjectEdgeActionBlock
 ]
 
-{ #category : #'*DeepTraverser' }
+{ #category : '*DeepTraverser' }
 Object >> withDeep: aTraversalBlock flatCollect: aCollectBlock [
 	"traverses all objects starting with and including the receiver using aTraversalBlock, and
 	for each triggers aCollectBlock and adds the objects from the collection
@@ -287,7 +287,7 @@ Object >> withDeep: aTraversalBlock flatCollect: aCollectBlock [
 		as: OrderedCollection
 ]
 
-{ #category : #'*DeepTraverser' }
+{ #category : '*DeepTraverser' }
 Object >> withDeep: aTraversalBlock flatCollect: aCollectBlock as: aCollectionClass [
 	"traverses all objects starting with and including the receiver using aTraversalBlock, and
 	for each triggers aCollectBlock and adds the objects from the collection
@@ -307,7 +307,7 @@ Object >> withDeep: aTraversalBlock flatCollect: aCollectBlock as: aCollectionCl
 	^ result
 ]
 
-{ #category : #'*DeepTraverser' }
+{ #category : '*DeepTraverser' }
 Object >> withDeep: aTraversalBlock relationDo: anObjectEdgeActionBlock [
 
 	(DeepTraverser new 
@@ -317,7 +317,7 @@ Object >> withDeep: aTraversalBlock relationDo: anObjectEdgeActionBlock [
 		yourself) run
 ]
 
-{ #category : #'*DeepTraverser' }
+{ #category : '*DeepTraverser' }
 Object >> withDeep: aBlock1 select: aBlock2 collect: aBlock3 [
 	^ self 
 		withDeep: aBlock1 
@@ -326,7 +326,7 @@ Object >> withDeep: aBlock1 select: aBlock2 collect: aBlock3 [
 		as: OrderedCollection 
 ]
 
-{ #category : #'*DeepTraverser' }
+{ #category : '*DeepTraverser' }
 Object >> withDeep: aBlock1 select: aBlock2 collect: aBlock3 as: aClass [
 	| result |
 	result := aClass new.
@@ -337,7 +337,7 @@ Object >> withDeep: aBlock1 select: aBlock2 collect: aBlock3 as: aClass [
 	^ result.
 ]
 
-{ #category : #'*DeepTraverser' }
+{ #category : '*DeepTraverser' }
 Object >> withDeepCollect: aTraversalBlock [
 	"traverses all objects starting with and including the receiver using aTraversalBlock, and
 	returns an OrderedCollection containing each traversed object.
@@ -351,7 +351,7 @@ Object >> withDeepCollect: aTraversalBlock [
 	^ result
 ]
 
-{ #category : #'*DeepTraverser' }
+{ #category : '*DeepTraverser' }
 Object >> withDeepCollect: aBlock as: aCollectionClass [
 
 	^ self 
@@ -360,7 +360,7 @@ Object >> withDeepCollect: aBlock as: aCollectionClass [
 		as: aCollectionClass
 ]
 
-{ #category : #'*DeepTraverser' }
+{ #category : '*DeepTraverser' }
 Object >> withDeepCollect: aBlock1 select: aBlock2 [
 	^ self 
 		withDeep: aBlock1 

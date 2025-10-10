@@ -1,6 +1,6 @@
-Extension { #name : #SequenceableCollection }
+Extension { #name : 'SequenceableCollection' }
 
-{ #category : #'*DeepTraverser' }
+{ #category : '*DeepTraverser' }
 SequenceableCollection >> deep: aTraversalBlock do: anObjectActionBlock [
 	(DeepTraverserWithoutEdges new 
 		onNodeTraverse: aTraversalBlock;
@@ -9,7 +9,7 @@ SequenceableCollection >> deep: aTraversalBlock do: anObjectActionBlock [
 		yourself) run
 ]
 
-{ #category : #'*DeepTraverser' }
+{ #category : '*DeepTraverser' }
 SequenceableCollection >> deep: aTraversalBlock do: anObjectActionBlock relationDo: aRelationBlock [
 	" wie cannot traverse this graph without all items of self - so we include them "
 	(DeepTraverser new 
@@ -20,7 +20,7 @@ SequenceableCollection >> deep: aTraversalBlock do: anObjectActionBlock relation
 		yourself) run
 ]
 
-{ #category : #'*DeepTraverser' }
+{ #category : '*DeepTraverser' }
 SequenceableCollection >> deep: aTraversalBlock relationDo: anObjectEdgeActionBlock [
 	" wie cannot traverse this graph without all items of self - so we include them "
 	(DeepTraverser new 
@@ -30,7 +30,7 @@ SequenceableCollection >> deep: aTraversalBlock relationDo: anObjectEdgeActionBl
 		yourself) run
 ]
 
-{ #category : #'*DeepTraverser' }
+{ #category : '*DeepTraverser' }
 SequenceableCollection >> withDeep: aTraversalBlock do: anObjectActionBlock [
 	" wie cannot traverse this graph without all items of self - so we include them "
 	(DeepTraverserWithoutEdges new 
@@ -40,7 +40,7 @@ SequenceableCollection >> withDeep: aTraversalBlock do: anObjectActionBlock [
 		yourself) run
 ]
 
-{ #category : #'*DeepTraverser' }
+{ #category : '*DeepTraverser' }
 SequenceableCollection >> withDeep: aTraversalBlock do: anObjectActionBlock relationDo: aRelationBlock [
 	(DeepTraverser new 
 		onNodeTraverse: aTraversalBlock;
@@ -50,7 +50,7 @@ SequenceableCollection >> withDeep: aTraversalBlock do: anObjectActionBlock rela
 		yourself) run
 ]
 
-{ #category : #'*DeepTraverser' }
+{ #category : '*DeepTraverser' }
 SequenceableCollection >> withDeep: aTraversalBlock relationDo: anObjectEdgeActionBlock [
 
 	(DeepTraverser new 
