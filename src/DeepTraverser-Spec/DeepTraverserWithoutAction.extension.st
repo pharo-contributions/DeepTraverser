@@ -7,6 +7,6 @@ DeepTraverserWithoutAction >> inspectionObjectTraversed: aBuilder [
 	^ aBuilder newList
 		  addStyle: 'stList';
 		  display: [ :each | each printString ];
-		  items: self objectsTraversed;
+		  items: self traversedObjects;
 		  yourself
 ]

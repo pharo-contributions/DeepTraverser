@@ -5,12 +5,12 @@ Class {
 		'object',
 		'onNodeTraverse',
 		'objectsToTraverse',
-		'objectsTraversed',
 		'initializer',
 		'current',
 		'previous',
 		'startObject',
-		'expectedSize'
+		'expectedSize',
+		'traversedObjects'
 	],
 	#category : 'DeepTraverser',
 	#package : 'DeepTraverser'
@@ -97,14 +97,14 @@ DeepTraverserWithoutAction >> isToTraverse: anObject [
 { #category : 'private' }
 DeepTraverserWithoutAction >> isTraversed: anObject [
 	" return true if anObject has already been traversed and action was performed "
-	^ objectsTraversed includes: anObject
+	^ traversedObjects includes: anObject
 ]
 
 { #category : 'streaming' }
 DeepTraverserWithoutAction >> next [
 	previous := current.
 	self doPickNextNode.
-	objectsTraversed add: current.
+	traversedObjects add: current.
 	self doNodeTraverse.
 	self doNodeAction.
 	^ current
@@ -122,7 +122,9 @@ DeepTraverserWithoutAction >> next: anInteger [
 
 { #category : 'accessing' }
 DeepTraverserWithoutAction >> objectsTraversed [
-	^ objectsTraversed
+
+	self deprecated: 'Use #traversedObjects' transformWith: '`@rcv objectsTraversed' -> '`@rcv traversedObjects'.
+	^ self traversedObjects
 ]
 
 { #category : 'configuring' }
@@ -142,7 +144,7 @@ DeepTraverserWithoutAction >> on: anObject1 startWith: anObject2 [
 	current := nil.
 	previous := nil.
 	objectsToTraverse := OrderedCollection new. " traversal  phase 2 check / slow check [reversed for better speed ], quick add "
-	objectsTraversed := IdentitySet new: self expectedSize. " traversal phase 1 check / quick check, slow add"
+	traversedObjects := IdentitySet new: self expectedSize. " traversal phase 1 check / quick check, slow add"
 	startObject dtTraverseStartUsing: self.
 ]
 
@@ -157,7 +159,7 @@ DeepTraverserWithoutAction >> on: anObect startWithAll: aCollection [
 	current := nil.
 	previous := nil.
 	objectsToTraverse := OrderedCollection new: aCollection size. " traversal  phase 2 check / slow check [reversed for better speed ], quick add "
-	objectsTraversed := IdentitySet new: self expectedSize. " traversal phase 1 check / quick check, slow add"
+	traversedObjects := IdentitySet new: self expectedSize. " traversal phase 1 check / quick check, slow add"
 	startObject dtTraverseStartUsing: self.
 ]
 
@@ -172,7 +174,7 @@ DeepTraverserWithoutAction >> on: anObject1 startWithout: anObject2 [
 	current := nil.
 	previous := nil.
 	objectsToTraverse := OrderedCollection new. " traversal  phase 2 check / slow check [reversed for better speed ], quick add "
-	objectsTraversed := IdentitySet new: self expectedSize. " traversal phase 1 check / quick check, slow add"
+	traversedObjects := IdentitySet new: self expectedSize. " traversal phase 1 check / quick check, slow add"
 	startObject dtTraverseStartUsing: self.
 ]
 
@@ -187,7 +189,7 @@ DeepTraverserWithoutAction >> on: anObect startWithoutAll: aCollection [
 	current := nil.
 	previous := nil.
 	objectsToTraverse := OrderedCollection new: aCollection size. " traversal  phase 2 check / slow check [reversed for better speed ], quick add "
-	objectsTraversed := IdentitySet new: self expectedSize. " traversal phase 1 check / quick check, slow add"
+	traversedObjects := IdentitySet new: self expectedSize. " traversal phase 1 check / quick check, slow add"
 	startObject dtTraverseStartUsing: self.
 ]
 
@@ -203,7 +205,7 @@ DeepTraverserWithoutAction >> onNodeTraverse: anObject [
 
 { #category : 'streaming' }
 DeepTraverserWithoutAction >> position [
-	^ objectsTraversed size
+	^ traversedObjects size
 ]
 
 { #category : 'streaming' }
@@ -267,8 +269,8 @@ DeepTraverserWithoutAction >> traverseStart: anObject [
 
 { #category : 'deprecated' }
 DeepTraverserWithoutAction >> traversedObjects [
-	self deprecated: 'please use #objectsTraversed instead'.
-	^ self objectsTraversed
+
+	^ traversedObjects
 ]
 
 { #category : 'deprecated' }
