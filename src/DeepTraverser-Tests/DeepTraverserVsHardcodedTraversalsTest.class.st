@@ -9,42 +9,42 @@ Class {
 	#tag : 'Extensions'
 }
 
-{ #category : 'testing' }
+{ #category : 'tests' }
 DeepTraverserVsHardcodedTraversalsTest >> testSubclassesOfMultipleClasses [
 	self 
 		assert: ({ Collection . Exception } deepCollect: #subclasses as: Set) size
 		equals: (Collection allSubclasses , Exception allSubclasses) asSet size
 ]
 
-{ #category : 'testing' }
+{ #category : 'tests' }
 DeepTraverserVsHardcodedTraversalsTest >> testSubclassesOfOneClass [
 	self 
 		assert: (Collection deepCollect: #subclasses as: Set) size
 		equals: Collection allSubclasses size
 ]
 
-{ #category : 'testing' }
+{ #category : 'tests' }
 DeepTraverserVsHardcodedTraversalsTest >> testSubclassesOfOneClassInAnArray [
 	self 
 		assert: ({ Collection } deepCollect: #subclasses as: Set) size
 		equals: Collection allSubclasses size
 ]
 
-{ #category : 'testing' }
+{ #category : 'tests' }
 DeepTraverserVsHardcodedTraversalsTest >> testWithSubclassesOfMultipleClasses [
 	self 
 		assert: ({ Collection . Exception } withDeepCollect: #subclasses as: Set) size
 		equals: (Collection withAllSubclasses , Exception withAllSubclasses) asSet size
 ]
 
-{ #category : 'testing' }
+{ #category : 'tests' }
 DeepTraverserVsHardcodedTraversalsTest >> testWithSubclassesOfOneClass [
 	self 
 		assert: (Collection withDeepCollect: #subclasses as: Set) size
 		equals: Collection withAllSubclasses size
 ]
 
-{ #category : 'testing' }
+{ #category : 'tests' }
 DeepTraverserVsHardcodedTraversalsTest >> testWithSubclassesOfOneClassInAnArray [
 	self 
 		assert: ({ Collection } withDeepCollect: #subclasses as: Set) size

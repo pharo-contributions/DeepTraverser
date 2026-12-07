@@ -9,7 +9,7 @@ Class {
 	#tag : 'Examples'
 }
 
-{ #category : 'running' }
+{ #category : 'tests' }
 DeepTraverserExamplesTest >> testEveryExampleRuns [
 
 	| examples |
