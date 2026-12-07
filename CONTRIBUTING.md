@@ -1,31 +1,27 @@
-# Contribution
+# Contributing to DeepTraverser
 
-This file is currently not complete but will be improve step by step.
+## Branches
 
-# Release management
+DeepTraverser has one long-lived branch, `master`. It holds the code that we release, and it is the branch that pull requests target.
 
-This project use semantic versionning to define the releases. This mean that each stable release of the project will get associate a version number of the form `vX.Y.Z`. 
+Every change is made on a feature branch created from `master`, named after the change, for example `fix-expected-size`. The feature branch is merged back into `master` through a pull request. We do not use the `development` branch anymore, so a pull request must not target it.
 
-- **X** define the major version number
-- **Y** define the minor version number 
-- **Z** define the patch version number
+## Releases and semantic versioning
 
-When a release contains only bug fixes, the patch number increase. When the release contains new features backward compatibles, the minor version increase. When the release contains breaking changes, the major version increase. 
+This project uses semantic versioning. Each release is tagged `vX.Y.Z`:
 
-Thus, it should be safe to depend on a fixed major version and moving minor version of this project.
+- **X** is the major version. It changes for breaking changes.
+- **Y** is the minor version. It changes for new features that stay backward compatible.
+- **Z** is the patch version. It changes for bug fixes.
 
-# Branch management 
+Every change merged into `master` is released. To release, publish a GitHub release with a tag `vX.Y.Z` on `master`. Publishing the release runs the workflow `.github/workflows/floating-tags.yml`, which moves the floating tags `vX.Y.x` and `vX.x.x` to the new release.
 
-This project use gitflow management.
+Thus, it should be safe to depend on a fixed major version and on the floating tags of this project, see the README.
 
-This project contains two main branches:
-- **master** : This branch is a stable branch. Each version on this branch should be a stable release of Material Design Lite for Seaside, and idealy each commit modifying the source code of the project should be tagged with a version number.
-- **development** : This branch contains the current development of this project. 
+## Dependencies on floating versions
 
-## New feature 
+DeepTraverser currently has no dependencies on other Pharo projects. When it adds one, depend on a floating version, `vX.Y.x` or `vX.x.x`, rather than on a branch or an exact version. A branch can change at any time and is not reproducible.
 
-When a new feature will take some time to implement, this feature should be developed in a specific branch. Once done, it will be merged in development before the next release of Material Design Lite for Seaside.
+## Pharo versions
 
-## Hot fix
-
-If a bug is found in a stable version and the correction is backward compatible, it should be corrected in an hotfix branch. Once the correction is finished the hotfix branch should be merged into master and development and a new bugfix release should be done.
+The workflow `.github/workflows/ci.yml` runs the tests on every Pharo version listed in its matrix. A change must keep the tests passing on every version listed in the compatibility table of the README. When you add or drop a Pharo version, update both the workflow and the README.
