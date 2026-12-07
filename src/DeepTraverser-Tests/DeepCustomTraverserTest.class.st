@@ -29,22 +29,20 @@ DeepCustomTraverserTest >> setUp [
 
 { #category : 'tests' }
 DeepCustomTraverserTest >> testCollectionsAreExpanded [
-	traverser 
-		on: graph startWith: 10; 
+
+	traverser
+		on: graph startWith: 10;
 		run.
-	self 
-		assert: traverser objectsTraversed 
-		equals: {10 . 11} asSet
+	self assert: traverser traversedObjects equals: { 10. 11 } asSet
 ]
 
 { #category : 'tests' }
 DeepCustomTraverserTest >> testCycles [
-	traverser 
-		on: graph startWith: 1; 
+
+	traverser
+		on: graph startWith: 1;
 		run.
-	self 
-		assert: traverser objectsTraversed 
-		equals: { 1 . 2 . 3} asSet
+	self assert: traverser traversedObjects equals: { 1. 2. 3 } asSet
 ]
 
 { #category : 'tests' }
@@ -61,12 +59,11 @@ DeepCustomTraverserTest >> testFirstObjectAction [
 
 { #category : 'tests' }
 DeepCustomTraverserTest >> testNoCycle [
-	traverser 
-		on: graph startWith: 4; 
+
+	traverser
+		on: graph startWith: 4;
 		run.
-	self 
-		assert: traverser objectsTraversed 
-		equals: {4 . 3} asSet
+	self assert: traverser traversedObjects equals: { 4. 3 } asSet
 ]
 
 { #category : 'tests' }
@@ -83,12 +80,11 @@ DeepCustomTraverserTest >> testObjectAction [
 
 { #category : 'tests' }
 DeepCustomTraverserTest >> testOriginIsPresentInResult [
-	traverser 
-		on: graph startWith: 0; 
+
+	traverser
+		on: graph startWith: 0;
 		run.
-	self 
-		assert: traverser objectsTraversed 
-		equals: {0 . 1 . 2 . 3} asSet
+	self assert: traverser traversedObjects equals: { 0. 1. 2. 3 } asSet
 ]
 
 { #category : 'tests' }

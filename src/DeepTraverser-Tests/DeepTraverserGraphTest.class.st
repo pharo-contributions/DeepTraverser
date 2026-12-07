@@ -42,14 +42,15 @@ DeepTraverserGraphTest >> setUp [
 
 { #category : 'tests' }
 DeepTraverserGraphTest >> testImplementations [
+
 	| results |
 	results := DeepTraverserWithoutAction withAllSubclasses collect: [ :class |
-		(class new 
-			onNodeTraverse: [ :each | self nextGraphElementsFrom: each ];
-			on: graph startWith: 0;
-			yourself) upToEnd ].
-		
-	self assert: results notEmpty.
-	self assert: (results allSatisfy: [ :each | each notEmpty ]).
-	self assert: results asSet size = 1
+			           (class new
+				            onNodeTraverse: [ :each | self nextGraphElementsFrom: each ];
+				            on: graph startWith: 0;
+				            yourself) upToEnd ].
+
+	self assert: results isNotEmpty.
+	self assert: (results allSatisfy: [ :each | each isNotEmpty ]).
+	self assert: results asSet size equals: 1
 ]

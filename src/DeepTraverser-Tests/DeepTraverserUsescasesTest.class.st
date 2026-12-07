@@ -11,10 +11,12 @@ Class {
 
 { #category : 'tests' }
 DeepTraverserUsescasesTest >> testStartCollectionWithNil [
-	self assert: ({ 1 -> { nil } } deepCollect: #value) = {  } asOrderedCollection
+
+	self assert: ({ (1 -> { nil }) } deepCollect: #value) equals: {  } asOrderedCollection
 ]
 
 { #category : 'tests' }
 DeepTraverserUsescasesTest >> testStartWithNil [
-	self assert: ({ 1 . nil } withDeepCollect: [ :each | each  ]) = { 1 } asOrderedCollection
+
+	self assert: ({ 1. nil } withDeepCollect: [ :each | each ]) equals: { 1 } asOrderedCollection
 ]
