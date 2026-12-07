@@ -318,10 +318,10 @@ DeepTraverserWithoutAction >> traverser: aBlock [
 
 { #category : 'streaming' }
 DeepTraverserWithoutAction >> upTo: anObject [
+
 	| newArray |
 	newArray := OrderedCollection new.
-	[ self hasNext and: [ (self next = anObject) not ] ] whileTrue: [ 
-		newArray add: current ].
+	[ self hasNext and: [ self next ~= anObject ] ] whileTrue: [ newArray add: current ].
 	^ newArray
 ]
 

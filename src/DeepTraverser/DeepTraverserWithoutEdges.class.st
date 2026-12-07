@@ -53,7 +53,7 @@ DeepTraverserWithoutEdges >> doNodeAction [
 	onNodeAction dtAction: current using: self.
 ]
 
-{ #category : 'streaming' }
+{ #category : 'private' }
 DeepTraverserWithoutEdges >> doPickNextNode [
 	onPickNextAction value
 ]
@@ -85,12 +85,13 @@ DeepTraverserWithoutEdges >> on: anObject startWithAll: aCollection [
 { #category : 'configuring' }
 DeepTraverserWithoutEdges >> on: anObject1 startWithout: anObject2 [
 	super on: anObject1 startWithout: anObject2.
-
-	onPickNextAction := [ 
+	onPickNextAction := [
 		current := objectsToTraverse removeFirst.
-		isActionAppliedOnCurrent notNil
-			ifTrue: [ isActionAppliedOnCurrent := true. onPickNextAction := [ current := objectsToTraverse removeFirst ] ]
-			ifFalse: [ isActionAppliedOnCurrent := false ] ].
+		isActionAppliedOnCurrent
+			ifNil: [ isActionAppliedOnCurrent := false ]
+			ifNotNil: [
+				isActionAppliedOnCurrent := true.
+				onPickNextAction := [ current := objectsToTraverse removeFirst ] ] ].
 	isActionAppliedOnCurrent := nil
 ]
 
@@ -114,17 +115,4 @@ DeepTraverserWithoutEdges >> onNodeAction [
 { #category : 'accessing' }
 DeepTraverserWithoutEdges >> onNodeAction: anObject [
 	onNodeAction := anObject
-]
-
-{ #category : 'private' }
-DeepTraverserWithoutEdges >> traverse: anObject [
-	" this node has already been traversed "
-	(self isTraversed: anObject) ifTrue: [ ^ self ].
-	
-	" this node is already scheduled/postponed for traversal "
-	(self isToTraverse: anObject) ifTrue: [ ^ self ].
-	
-	" add this new node for the next traversal. adding must be at the end of the collection otherwise onPickNextAction/isActionAppliedOnCurrent will be corrupt "
-	objectsToTraverse add: anObject.
-	
 ]

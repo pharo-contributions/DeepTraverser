@@ -429,7 +429,7 @@ DeepTraverserExamples >> streamingAtEnd [
 	| traverser |
 	traverser := self streamingNext.
 	self assert: traverser hasNext not.
-	self assert: traverser current isNil not.
+	self assert: traverser current isNotNil.
 	self assert: traverser current = $k.
 	self assert: traverser atEnd.
 
