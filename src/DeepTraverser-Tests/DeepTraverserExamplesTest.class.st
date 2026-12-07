@@ -14,6 +14,6 @@ DeepTraverserExamplesTest >> testEveryExampleRuns [
 
 	| examples |
 	examples := DeepTraverserExamples methods select: [ :each | each hasPragmaNamed: #example ].
-	self denyEmpty: examples.
+	self deny: examples isEmpty.
 	examples do: [ :each | DeepTraverserExamples new perform: each selector ]
 ]
