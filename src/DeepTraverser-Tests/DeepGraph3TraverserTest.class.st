@@ -1,10 +1,12 @@
 Class {
-	#name : #DeepGraph3TraverserTest,
-	#superclass : #DeepTraverserGraphTest,
-	#category : #'DeepTraverser-Tests-Transformed-To-Examples'
+	#name : 'DeepGraph3TraverserTest',
+	#superclass : 'DeepTraverserGraphTest',
+	#category : 'DeepTraverser-Tests-Transformed-To-Examples',
+	#package : 'DeepTraverser-Tests',
+	#tag : 'Transformed-To-Examples'
 }
 
-{ #category : #running }
+{ #category : 'running' }
 DeepGraph3TraverserTest >> setUp [
 	super setUp.
 	
@@ -22,7 +24,7 @@ DeepGraph3TraverserTest >> setUp [
 	graph at: 10 put: #( 9 )
 ]
 
-{ #category : #'as yet unclassified' }
+{ #category : 'as yet unclassified' }
 DeepGraph3TraverserTest >> testGraph [
 	| nodesWithAction |
 	self assert: (DeepTraverserWithoutAction new 

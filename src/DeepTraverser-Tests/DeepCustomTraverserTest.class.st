@@ -2,15 +2,17 @@
 This is a test class for testing the behavior of DeepTraverser
 "
 Class {
-	#name : #DeepCustomTraverserTest,
-	#superclass : #DeepTraverserGraphTest,
+	#name : 'DeepCustomTraverserTest',
+	#superclass : 'DeepTraverserGraphTest',
 	#instVars : [
 		'traverser'
 	],
-	#category : #'DeepTraverser-Tests-Tests'
+	#category : 'DeepTraverser-Tests-Tests',
+	#package : 'DeepTraverser-Tests',
+	#tag : 'Tests'
 }
 
-{ #category : #running }
+{ #category : 'running' }
 DeepCustomTraverserTest >> setUp [
 	super setUp.
 	
@@ -19,7 +21,7 @@ DeepCustomTraverserTest >> setUp [
 		yourself
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 DeepCustomTraverserTest >> testCollectionsAreExpanded [
 	traverser 
 		on: graph startWith: 10; 
@@ -29,7 +31,7 @@ DeepCustomTraverserTest >> testCollectionsAreExpanded [
 		equals: {10 . 11} asSet
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 DeepCustomTraverserTest >> testCycles [
 	traverser 
 		on: graph startWith: 1; 
@@ -39,7 +41,7 @@ DeepCustomTraverserTest >> testCycles [
 		equals: { 1 . 2 . 3} asSet
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 DeepCustomTraverserTest >> testFirstObjectAction [
 	| objects |
 	objects := OrderedCollection new.
@@ -51,7 +53,7 @@ DeepCustomTraverserTest >> testFirstObjectAction [
 	self assert: objects equals: { 0. 1 . 2 . 3 } asOrderedCollection
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 DeepCustomTraverserTest >> testNoCycle [
 	traverser 
 		on: graph startWith: 4; 
@@ -61,7 +63,7 @@ DeepCustomTraverserTest >> testNoCycle [
 		equals: {4 . 3} asSet
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 DeepCustomTraverserTest >> testObjectAction [
 	| objects |
 	objects := OrderedCollection new.
@@ -73,7 +75,7 @@ DeepCustomTraverserTest >> testObjectAction [
 	self assert: objects equals: { 1 . 2 . 3 } asOrderedCollection
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 DeepCustomTraverserTest >> testOriginIsPresentInResult [
 	traverser 
 		on: graph startWith: 0; 
@@ -83,7 +85,7 @@ DeepCustomTraverserTest >> testOriginIsPresentInResult [
 		equals: {0 . 1 . 2 . 3} asSet
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 DeepCustomTraverserTest >> testRelationAction [
 	| relations |
 	relations := OrderedCollection new.

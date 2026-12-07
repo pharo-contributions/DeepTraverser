@@ -1,13 +1,15 @@
 Class {
-	#name : #DeepTreeGraphTraverserTest,
-	#superclass : #DeepTraverserGraphTest,
+	#name : 'DeepTreeGraphTraverserTest',
+	#superclass : 'DeepTraverserGraphTest',
 	#instVars : [
 		'tree'
 	],
-	#category : #'DeepTraverser-Tests-Transformed-To-Examples'
+	#category : 'DeepTraverser-Tests-Transformed-To-Examples',
+	#package : 'DeepTraverser-Tests',
+	#tag : 'Transformed-To-Examples'
 }
 
-{ #category : #private }
+{ #category : 'private' }
 DeepTreeGraphTraverserTest >> assert: aResult graph: aDictionary iterator: aClass start: start [
 	| result iterator |
 	self shouldnt: [ 
@@ -21,12 +23,12 @@ DeepTreeGraphTraverserTest >> assert: aResult graph: aDictionary iterator: aClas
 	self assert: result asArray = aResult asArray
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 DeepTreeGraphTraverserTest >> nextTreeElementsFrom: each [
 	^ tree at: each ifAbsent: [ #() ]
 ]
 
-{ #category : #running }
+{ #category : 'running' }
 DeepTreeGraphTraverserTest >> setUp [
 	super setUp.
 	
@@ -49,7 +51,7 @@ DeepTreeGraphTraverserTest >> setUp [
 		yourself
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 DeepTreeGraphTraverserTest >> testAllMethods [
 	| raw stream |
 	self shouldnt: [ 
@@ -71,7 +73,7 @@ DeepTreeGraphTraverserTest >> testAllMethods [
 	self assert: raw asSet = stream asSet
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 DeepTreeGraphTraverserTest >> testAllSubclasses [
 	| raw stream |
 	self shouldnt: [ raw := Object allSubclasses ] raise: Error.
@@ -83,7 +85,7 @@ DeepTreeGraphTraverserTest >> testAllSubclasses [
 	self assert: raw asSet = stream asSet
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 DeepTreeGraphTraverserTest >> testBreadthFirstGraphIterator [
 	self assert: #( $a $b $c $d $e $f $g $h $i $j $k ) 
 		graph: graph 
@@ -105,7 +107,7 @@ DeepTreeGraphTraverserTest >> testBreadthFirstGraphIterator [
 	
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 DeepTreeGraphTraverserTest >> testCollectionStart [
 	| stream1 stream2 diff21 diff12 |
 	self timeLimit: 60 seconds.
@@ -125,7 +127,7 @@ DeepTreeGraphTraverserTest >> testCollectionStart [
 	self assert: diff21 asSet = Object methods asSet
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 DeepTreeGraphTraverserTest >> testStreaming [
 	| iterator performed |
 	iterator := DeepTraverserWithoutEdges new 
@@ -146,7 +148,7 @@ DeepTreeGraphTraverserTest >> testStreaming [
 	self should: [ iterator next ] raise: Error.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 DeepTreeGraphTraverserTest >> testStreamingNext [
 	| iterator performed |
 	iterator := DeepTraverserWithoutEdges new 
@@ -172,7 +174,7 @@ DeepTreeGraphTraverserTest >> testStreamingNext [
 	self should: [ iterator next ] raise: Error
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 DeepTreeGraphTraverserTest >> testStreamingNextProcessed [
 	| iterator performed |
 	iterator := DeepTraverserWithoutEdges new 
@@ -185,7 +187,7 @@ DeepTreeGraphTraverserTest >> testStreamingNextProcessed [
 		self assert: iterator next = each ]
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 DeepTreeGraphTraverserTest >> testSuperclass [
 	| raw stream |
 	self shouldnt: [ raw := Object allSuperclasses ] raise: Error.
@@ -197,7 +199,7 @@ DeepTreeGraphTraverserTest >> testSuperclass [
 	self assert: raw asSet = stream asSet
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 DeepTreeGraphTraverserTest >> testWithAllMethods [
 	| raw stream |
 	self shouldnt: [ 
@@ -219,7 +221,7 @@ DeepTreeGraphTraverserTest >> testWithAllMethods [
 	self assert: raw asSet = stream asSet
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 DeepTreeGraphTraverserTest >> testWithAllSubclasses [
 	| raw stream |
 	self shouldnt: [ raw := Object withAllSubclasses ] raise: Error.

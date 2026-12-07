@@ -1,10 +1,12 @@
 Class {
-	#name : #DeepGraph1TraverserTest,
-	#superclass : #DeepTraverserGraphTest,
-	#category : #'DeepTraverser-Tests-Transformed-To-Examples'
+	#name : 'DeepGraph1TraverserTest',
+	#superclass : 'DeepTraverserGraphTest',
+	#category : 'DeepTraverser-Tests-Transformed-To-Examples',
+	#package : 'DeepTraverser-Tests',
+	#tag : 'Transformed-To-Examples'
 }
 
-{ #category : #running }
+{ #category : 'running' }
 DeepGraph1TraverserTest >> setUp [
 	super setUp.
 	
@@ -17,7 +19,7 @@ DeepGraph1TraverserTest >> setUp [
 
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 DeepGraph1TraverserTest >> testGraph [
 	| nodes edges traverser |
 

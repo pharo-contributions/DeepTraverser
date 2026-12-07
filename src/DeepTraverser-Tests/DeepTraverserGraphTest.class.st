@@ -1,23 +1,25 @@
 Class {
-	#name : #DeepTraverserGraphTest,
-	#superclass : #TestCase,
+	#name : 'DeepTraverserGraphTest',
+	#superclass : 'TestCase',
 	#instVars : [
 		'graph'
 	],
-	#category : #'DeepTraverser-Tests-Transformed-To-Examples'
+	#category : 'DeepTraverser-Tests-Transformed-To-Examples',
+	#package : 'DeepTraverser-Tests',
+	#tag : 'Transformed-To-Examples'
 }
 
-{ #category : #testing }
+{ #category : 'testing' }
 DeepTraverserGraphTest class >> isAbstract [
 	^ self == DeepTraverserGraphTest
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 DeepTraverserGraphTest >> nextGraphElementsFrom: each [
 	^ graph at: each ifAbsent: [ #() ]
 ]
 
-{ #category : #running }
+{ #category : 'running' }
 DeepTraverserGraphTest >> setUp [
 	super setUp.
 	
@@ -29,7 +31,7 @@ DeepTraverserGraphTest >> setUp [
 	graph at: 10 put: { 11 }
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 DeepTraverserGraphTest >> testImplementations [
 	| results |
 	results := DeepTraverserWithoutAction withAllSubclasses collect: [ :class |

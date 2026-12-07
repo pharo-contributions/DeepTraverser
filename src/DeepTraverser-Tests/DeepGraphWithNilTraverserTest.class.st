@@ -1,10 +1,12 @@
 Class {
-	#name : #DeepGraphWithNilTraverserTest,
-	#superclass : #DeepTraverserGraphTest,
-	#category : #'DeepTraverser-Tests-Transformed-To-Examples'
+	#name : 'DeepGraphWithNilTraverserTest',
+	#superclass : 'DeepTraverserGraphTest',
+	#category : 'DeepTraverser-Tests-Transformed-To-Examples',
+	#package : 'DeepTraverser-Tests',
+	#tag : 'Transformed-To-Examples'
 }
 
-{ #category : #running }
+{ #category : 'running' }
 DeepGraphWithNilTraverserTest >> setUp [
 	super setUp.
 	
@@ -13,7 +15,7 @@ DeepGraphWithNilTraverserTest >> setUp [
 	graph at: nil put: { 2 }
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 DeepGraphWithNilTraverserTest >> testGraphStartingWithNil [
 	| nodes edges traverser |
 
@@ -31,7 +33,7 @@ DeepGraphWithNilTraverserTest >> testGraphStartingWithNil [
 	self assert: edges = { } asOrderedCollection
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 DeepGraphWithNilTraverserTest >> testGraphStartingWithZero [
 	| nodes edges traverser |
 
@@ -49,7 +51,7 @@ DeepGraphWithNilTraverserTest >> testGraphStartingWithZero [
 	self assert: edges = { 0->1 } asOrderedCollection
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 DeepGraphWithNilTraverserTest >> testGraphStartingWithoutNil [
 	| nodes edges traverser |
 
