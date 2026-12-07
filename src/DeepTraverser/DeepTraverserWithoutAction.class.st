@@ -108,7 +108,7 @@ DeepTraverserWithoutAction >> expectedSize [
 
 { #category : 'accessing' }
 DeepTraverserWithoutAction >> expectedSize: anNumber [
-	expectedSize := expectedSize
+	expectedSize := anNumber
 ]
 
 { #category : 'testing' }
