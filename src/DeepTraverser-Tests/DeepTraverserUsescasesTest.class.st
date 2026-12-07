@@ -1,15 +1,22 @@
+"
+I test the traversals that start from nil, alone or in a collection.
+"
 Class {
-	#name : #DeepTraverserUsescasesTest,
-	#superclass : #DeepTraverserGraphTest,
-	#category : #'DeepTraverser-Tests-Transformed-To-Examples'
+	#name : 'DeepTraverserUsescasesTest',
+	#superclass : 'DeepTraverserGraphTest',
+	#category : 'DeepTraverser-Tests-Graphs',
+	#package : 'DeepTraverser-Tests',
+	#tag : 'Graphs'
 }
 
-{ #category : #tests }
+{ #category : 'tests' }
 DeepTraverserUsescasesTest >> testStartCollectionWithNil [
-	self assert: ({ 1 -> { nil } } deepCollect: #value) = {  } asOrderedCollection
+
+	self assert: ({ (1 -> { nil }) } deepCollect: #value) equals: {  } asOrderedCollection
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 DeepTraverserUsescasesTest >> testStartWithNil [
-	self assert: ({ 1 . nil } withDeepCollect: [ :each | each  ]) = { 1 } asOrderedCollection
+
+	self assert: ({ 1. nil } withDeepCollect: [ :each | each ]) equals: { 1 } asOrderedCollection
 ]

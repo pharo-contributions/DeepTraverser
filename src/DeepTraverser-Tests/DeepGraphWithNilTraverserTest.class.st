@@ -1,10 +1,15 @@
+"
+I test a traversal of a graph that has nil as one of its nodes.
+"
 Class {
-	#name : #DeepGraphWithNilTraverserTest,
-	#superclass : #DeepTraverserGraphTest,
-	#category : #'DeepTraverser-Tests-Transformed-To-Examples'
+	#name : 'DeepGraphWithNilTraverserTest',
+	#superclass : 'DeepTraverserGraphTest',
+	#category : 'DeepTraverser-Tests-Graphs',
+	#package : 'DeepTraverser-Tests',
+	#tag : 'Graphs'
 }
 
-{ #category : #running }
+{ #category : 'running' }
 DeepGraphWithNilTraverserTest >> setUp [
 	super setUp.
 	
@@ -13,56 +18,53 @@ DeepGraphWithNilTraverserTest >> setUp [
 	graph at: nil put: { 2 }
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 DeepGraphWithNilTraverserTest >> testGraphStartingWithNil [
-	| nodes edges traverser |
 
+	| nodes edges traverser |
 	nodes := OrderedCollection new.
 	edges := OrderedCollection new.
-	
-	traverser := DeepTraverser new 
-		onNodeAction: [ :n | nodes add: n ];
-		onEdgeAction: [ :f :t | edges add: (f -> t) ];
-		onNodeTraverse: [ :n | graph at: n ifAbsent: [ nil ] ];
-		on: graph startWithout: nil;
-		run.
-	
-	self assert: nodes = { } asOrderedCollection.
-	self assert: edges = { } asOrderedCollection
+
+	traverser := DeepTraverser new
+		             onNodeAction: [ :n | nodes add: n ];
+		             onEdgeAction: [ :f :t | edges add: f -> t ];
+		             onNodeTraverse: [ :n | graph at: n ifAbsent: [ nil ] ];
+		             on: graph startWithout: nil;
+		             run.
+	self assert: nodes equals: {  } asOrderedCollection.
+	self assert: edges equals: {  } asOrderedCollection
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 DeepGraphWithNilTraverserTest >> testGraphStartingWithZero [
-	| nodes edges traverser |
 
+	| nodes edges traverser |
 	nodes := OrderedCollection new.
 	edges := OrderedCollection new.
-	
-	traverser := DeepTraverser new 
-		onNodeAction: [ :n | nodes add: n ];
-		onEdgeAction: [ :f :t | edges add: (f -> t) ];
-		onNodeTraverse: [ :n | graph at: n ifAbsent: [ nil ] ];
-		on: graph startWith: 0;
-		run.
-	
-	self assert: nodes = { 0 . 1 } asOrderedCollection.
-	self assert: edges = { 0->1 } asOrderedCollection
+
+	traverser := DeepTraverser new
+		             onNodeAction: [ :n | nodes add: n ];
+		             onEdgeAction: [ :f :t | edges add: f -> t ];
+		             onNodeTraverse: [ :n | graph at: n ifAbsent: [ nil ] ];
+		             on: graph startWith: 0;
+		             run.
+	self assert: nodes equals: { 0. 1 } asOrderedCollection.
+	self assert: edges equals: { (0 -> 1) } asOrderedCollection
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 DeepGraphWithNilTraverserTest >> testGraphStartingWithoutNil [
-	| nodes edges traverser |
 
+	| nodes edges traverser |
 	nodes := OrderedCollection new.
 	edges := OrderedCollection new.
-	
-	traverser := DeepTraverser new 
-		onNodeAction: [ :n | nodes add: n ];
-		onEdgeAction: [ :f :t | edges add: (f -> t) ];
-		onNodeTraverse: [ :n | graph at: n ifAbsent: [ nil ] ];
-		on: graph startWith: nil;
-		run.
-	
-	self assert: nodes = { } asOrderedCollection.
-	self assert: edges = { } asOrderedCollection
+
+	traverser := DeepTraverser new
+		             onNodeAction: [ :n | nodes add: n ];
+		             onEdgeAction: [ :f :t | edges add: f -> t ];
+		             onNodeTraverse: [ :n | graph at: n ifAbsent: [ nil ] ];
+		             on: graph startWith: nil;
+		             run.
+	self assert: nodes equals: {  } asOrderedCollection.
+	self assert: edges equals: {  } asOrderedCollection
 ]

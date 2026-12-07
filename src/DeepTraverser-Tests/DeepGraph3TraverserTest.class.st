@@ -1,10 +1,15 @@
+"
+I test a traversal of a larger graph with a cycle between nodes 5 and 6.
+"
 Class {
-	#name : #DeepGraph3TraverserTest,
-	#superclass : #DeepTraverserGraphTest,
-	#category : #'DeepTraverser-Tests-Transformed-To-Examples'
+	#name : 'DeepGraph3TraverserTest',
+	#superclass : 'DeepTraverserGraphTest',
+	#category : 'DeepTraverser-Tests-Graphs',
+	#package : 'DeepTraverser-Tests',
+	#tag : 'Graphs'
 }
 
-{ #category : #running }
+{ #category : 'running' }
 DeepGraph3TraverserTest >> setUp [
 	super setUp.
 	
@@ -22,32 +27,40 @@ DeepGraph3TraverserTest >> setUp [
 	graph at: 10 put: #( 9 )
 ]
 
-{ #category : #'as yet unclassified' }
+{ #category : 'tests' }
 DeepGraph3TraverserTest >> testGraph [
+
 	| nodesWithAction |
-	self assert: (DeepTraverserWithoutAction new 
-		onNodeTraverse: [ :node | self nextGraphElementsFrom: node ];
-		on: graph startWith: 0;
-		yourself) upToEnd = #( 0 1 2 3 4 5 6 7 8 9 10 ) asOrderedCollection.
-	
-	self assert: (DeepTraverserWithoutAction new 
-		onNodeTraverse: [ :node | self nextGraphElementsFrom: node ];
-		on: graph startWithout: 0;
-		yourself) upToEnd = #( 0 1 2 3 4 5 6 7 8 9 10 ) asOrderedCollection.
-	
+	self
+		assert: (DeepTraverserWithoutAction new
+				 onNodeTraverse: [ :node | self nextGraphElementsFrom: node ];
+				 on: graph startWith: 0;
+				 yourself) upToEnd
+		equals: #( 0 1 2 3 4 5 6 7 8 9 10 ) asOrderedCollection.
+	self
+		assert: (DeepTraverserWithoutAction new
+				 onNodeTraverse: [ :node | self nextGraphElementsFrom: node ];
+				 on: graph startWithout: 0;
+				 yourself) upToEnd
+		equals: #( 0 1 2 3 4 5 6 7 8 9 10 ) asOrderedCollection.
+
 	nodesWithAction := OrderedCollection new.
-	self assert: (DeepTraverserWithoutEdges new 
-		onNodeTraverse: [ :node | self nextGraphElementsFrom: node ];
-		onNodeAction: [ :node | nodesWithAction add: node ];
-		on: graph startWithout: 0;
-		yourself) upToEnd = #( 0 1 2 3 4 5 6 7 8 9 10 ) asOrderedCollection.
-	self assert: nodesWithAction = #( 1 2 3 4 5 6 7 8 9 10 ) asOrderedCollection.
-	
+	self
+		assert: (DeepTraverserWithoutEdges new
+				 onNodeTraverse: [ :node | self nextGraphElementsFrom: node ];
+				 onNodeAction: [ :node | nodesWithAction add: node ];
+				 on: graph startWithout: 0;
+				 yourself) upToEnd
+		equals: #( 0 1 2 3 4 5 6 7 8 9 10 ) asOrderedCollection.
+	self assert: nodesWithAction equals: #( 1 2 3 4 5 6 7 8 9 10 ) asOrderedCollection.
+
 	nodesWithAction := OrderedCollection new.
-	self assert: (DeepTraverserWithoutEdges new 
-		onNodeTraverse: [ :node | self nextGraphElementsFrom: node ];
-		onNodeAction: [ :node | nodesWithAction add: node ];
-		on: graph startWithoutAll: #( 0 1 2 3 4 );
-		yourself) upToEnd = #( 0 1 2 3 4 5 6 7 8 9 10 ) asOrderedCollection.
-	self assert: nodesWithAction = #( 5 6 7 8 9 10 ) asOrderedCollection.
+	self
+		assert: (DeepTraverserWithoutEdges new
+				 onNodeTraverse: [ :node | self nextGraphElementsFrom: node ];
+				 onNodeAction: [ :node | nodesWithAction add: node ];
+				 on: graph startWithoutAll: #( 0 1 2 3 4 );
+				 yourself) upToEnd
+		equals: #( 0 1 2 3 4 5 6 7 8 9 10 ) asOrderedCollection.
+	self assert: nodesWithAction equals: #( 5 6 7 8 9 10 ) asOrderedCollection
 ]

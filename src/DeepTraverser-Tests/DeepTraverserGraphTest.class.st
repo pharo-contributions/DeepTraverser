@@ -1,23 +1,34 @@
+"
+I am the base class of the traverser tests. My subclasses set `graph` in `setUp`, a dictionary from each node to its next nodes. `testImplementations` checks that every subclass of `DeepTraverserWithoutAction` gives the same result on that graph.
+
+## Variables
+
+### Instance variables
+
+- **graph** (`Dictionary of Object to Array`): the nodes of the test graph and their next nodes.
+"
 Class {
-	#name : #DeepTraverserGraphTest,
-	#superclass : #TestCase,
+	#name : 'DeepTraverserGraphTest',
+	#superclass : 'TestCase',
 	#instVars : [
 		'graph'
 	],
-	#category : #'DeepTraverser-Tests-Transformed-To-Examples'
+	#category : 'DeepTraverser-Tests-Graphs',
+	#package : 'DeepTraverser-Tests',
+	#tag : 'Graphs'
 }
 
-{ #category : #testing }
+{ #category : 'testing' }
 DeepTraverserGraphTest class >> isAbstract [
 	^ self == DeepTraverserGraphTest
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 DeepTraverserGraphTest >> nextGraphElementsFrom: each [
 	^ graph at: each ifAbsent: [ #() ]
 ]
 
-{ #category : #running }
+{ #category : 'running' }
 DeepTraverserGraphTest >> setUp [
 	super setUp.
 	
@@ -29,16 +40,17 @@ DeepTraverserGraphTest >> setUp [
 	graph at: 10 put: { 11 }
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 DeepTraverserGraphTest >> testImplementations [
+
 	| results |
 	results := DeepTraverserWithoutAction withAllSubclasses collect: [ :class |
-		(class new 
-			onNodeTraverse: [ :each | self nextGraphElementsFrom: each ];
-			on: graph startWith: 0;
-			yourself) upToEnd ].
-		
-	self assert: results notEmpty.
-	self assert: (results allSatisfy: [ :each | each notEmpty ]).
-	self assert: results asSet size = 1
+			           (class new
+				            onNodeTraverse: [ :each | self nextGraphElementsFrom: each ];
+				            on: graph startWith: 0;
+				            yourself) upToEnd ].
+
+	self assert: results isNotEmpty.
+	self assert: (results allSatisfy: [ :each | each isNotEmpty ]).
+	self assert: results asSet size equals: 1
 ]

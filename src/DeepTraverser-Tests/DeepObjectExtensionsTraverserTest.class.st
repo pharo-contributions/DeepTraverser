@@ -1,13 +1,15 @@
 "
-Tests the Object extensions related to the traverser
+I test the `deep:` and `withDeep:` extension messages of `Object`, `SequenceableCollection` and `HashedCollection`, such as `deep:do:` and `deep:flatCollect:`.
 "
 Class {
-	#name : #DeepObjectExtensionsTraverserTest,
-	#superclass : #DeepTraverserGraphTest,
-	#category : #'DeepTraverser-Tests-Transformed-To-Examples'
+	#name : 'DeepObjectExtensionsTraverserTest',
+	#superclass : 'DeepTraverserGraphTest',
+	#category : 'DeepTraverser-Tests-Extensions',
+	#package : 'DeepTraverser-Tests',
+	#tag : 'Extensions'
 }
 
-{ #category : #tests }
+{ #category : 'tests' }
 DeepObjectExtensionsTraverserTest >> testDeepCollectAs [
 	| result |
 	result := 1 
@@ -17,21 +19,21 @@ DeepObjectExtensionsTraverserTest >> testDeepCollectAs [
 	self assert: result equals: #(20 30) asSet
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 DeepObjectExtensionsTraverserTest >> testDeepCollectAsSet [
 	| result |
 	result := 1 deepCollectAsSet: [ :each | self nextGraphElementsFrom: each ].
 	self assert: result equals: #(2 3) asSet
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 DeepObjectExtensionsTraverserTest >> testDeepCollectSimple [
 	| result |
 	result := 1 deepCollect: [ :each | self nextGraphElementsFrom: each ].
 	self assert: result equals: #(2 3) asOrderedCollection
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 DeepObjectExtensionsTraverserTest >> testDeepCollectWithBlock [
 	| result |
 	result := 1 
@@ -40,7 +42,7 @@ DeepObjectExtensionsTraverserTest >> testDeepCollectWithBlock [
 	self assert: result equals: #(20 30) asOrderedCollection
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 DeepObjectExtensionsTraverserTest >> testDeepDo [
 	| trace |
 	trace := OrderedCollection new.
@@ -50,7 +52,7 @@ DeepObjectExtensionsTraverserTest >> testDeepDo [
 	self assert: trace equals: #(2 3) asOrderedCollection
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 DeepObjectExtensionsTraverserTest >> testDeepDoDifferencesInDeclaration [
 	| trace expectedTrace |
 	
@@ -85,7 +87,7 @@ DeepObjectExtensionsTraverserTest >> testDeepDoDifferencesInDeclaration [
 	self assert: trace equals: expectedTrace.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 DeepObjectExtensionsTraverserTest >> testDeepDoRelationDo [
 	| trace relationTrace |
 	trace := OrderedCollection new.
@@ -102,7 +104,7 @@ DeepObjectExtensionsTraverserTest >> testDeepDoRelationDo [
 		equals: {1->2 . 1->3 . 2->3} asOrderedCollection
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 DeepObjectExtensionsTraverserTest >> testDeepEdgesDo [
 	| trace |
 	trace := OrderedCollection new.
@@ -112,7 +114,7 @@ DeepObjectExtensionsTraverserTest >> testDeepEdgesDo [
 	self assert: trace equals: { 1->2. 1->3. 2->3 } asOrderedCollection.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 DeepObjectExtensionsTraverserTest >> testDeepFlatCollectWithBlock [
 	| result |
 	result := 1 
@@ -121,14 +123,14 @@ DeepObjectExtensionsTraverserTest >> testDeepFlatCollectWithBlock [
 	self assert: result equals: #(1 2 1 2 3) asOrderedCollection
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 DeepObjectExtensionsTraverserTest >> testWithDeepCollect [
 	| result |
 	result := 1 withDeepCollect: [ :each | self nextGraphElementsFrom: each ].
 	self assert: result asSet equals: #(1 2 3) asSet
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 DeepObjectExtensionsTraverserTest >> testWithDeepDo [
 	| trace |
 	trace := OrderedCollection new.
@@ -138,7 +140,7 @@ DeepObjectExtensionsTraverserTest >> testWithDeepDo [
 	self assert: trace equals: #(1 2 3) asOrderedCollection
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 DeepObjectExtensionsTraverserTest >> testWithDeepDoRelationDo [
 	| trace relationTrace |
 	trace := OrderedCollection new.
@@ -157,7 +159,7 @@ DeepObjectExtensionsTraverserTest >> testWithDeepDoRelationDo [
 
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 DeepObjectExtensionsTraverserTest >> testWithDeepEdgesDo [
 	| trace |
 	trace := OrderedCollection new.
@@ -167,7 +169,7 @@ DeepObjectExtensionsTraverserTest >> testWithDeepEdgesDo [
 	self assert: trace equals: { 0->1. 1->2. 1->3. 2->3 } asOrderedCollection.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 DeepObjectExtensionsTraverserTest >> testWithDeepFlatCollectWithBlock [
 	| result |
 	result := 1 

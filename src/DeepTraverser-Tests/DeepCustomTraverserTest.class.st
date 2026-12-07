@@ -1,16 +1,24 @@
 "
-This is a test class for testing the behavior of DeepTraverser
+I test a `DeepTraverser` configured with custom actions, on graphs with cycles and collections of nodes.
+
+## Variables
+
+### Instance variables
+
+- **traverser** (`DeepTraverser`): the traverser under test, created in `setUp`.
 "
 Class {
-	#name : #DeepCustomTraverserTest,
-	#superclass : #DeepTraverserGraphTest,
+	#name : 'DeepCustomTraverserTest',
+	#superclass : 'DeepTraverserGraphTest',
 	#instVars : [
 		'traverser'
 	],
-	#category : #'DeepTraverser-Tests-Tests'
+	#category : 'DeepTraverser-Tests-Graphs',
+	#package : 'DeepTraverser-Tests',
+	#tag : 'Graphs'
 }
 
-{ #category : #running }
+{ #category : 'running' }
 DeepCustomTraverserTest >> setUp [
 	super setUp.
 	
@@ -19,27 +27,25 @@ DeepCustomTraverserTest >> setUp [
 		yourself
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 DeepCustomTraverserTest >> testCollectionsAreExpanded [
-	traverser 
-		on: graph startWith: 10; 
+
+	traverser
+		on: graph startWith: 10;
 		run.
-	self 
-		assert: traverser objectsTraversed 
-		equals: {10 . 11} asSet
+	self assert: traverser traversedObjects equals: { 10. 11 } asSet
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 DeepCustomTraverserTest >> testCycles [
-	traverser 
-		on: graph startWith: 1; 
+
+	traverser
+		on: graph startWith: 1;
 		run.
-	self 
-		assert: traverser objectsTraversed 
-		equals: { 1 . 2 . 3} asSet
+	self assert: traverser traversedObjects equals: { 1. 2. 3 } asSet
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 DeepCustomTraverserTest >> testFirstObjectAction [
 	| objects |
 	objects := OrderedCollection new.
@@ -51,17 +57,16 @@ DeepCustomTraverserTest >> testFirstObjectAction [
 	self assert: objects equals: { 0. 1 . 2 . 3 } asOrderedCollection
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 DeepCustomTraverserTest >> testNoCycle [
-	traverser 
-		on: graph startWith: 4; 
+
+	traverser
+		on: graph startWith: 4;
 		run.
-	self 
-		assert: traverser objectsTraversed 
-		equals: {4 . 3} asSet
+	self assert: traverser traversedObjects equals: { 4. 3 } asSet
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 DeepCustomTraverserTest >> testObjectAction [
 	| objects |
 	objects := OrderedCollection new.
@@ -73,17 +78,16 @@ DeepCustomTraverserTest >> testObjectAction [
 	self assert: objects equals: { 1 . 2 . 3 } asOrderedCollection
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 DeepCustomTraverserTest >> testOriginIsPresentInResult [
-	traverser 
-		on: graph startWith: 0; 
+
+	traverser
+		on: graph startWith: 0;
 		run.
-	self 
-		assert: traverser objectsTraversed 
-		equals: {0 . 1 . 2 . 3} asSet
+	self assert: traverser traversedObjects equals: { 0. 1. 2. 3 } asSet
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 DeepCustomTraverserTest >> testRelationAction [
 	| relations |
 	relations := OrderedCollection new.

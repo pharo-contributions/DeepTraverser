@@ -1,3 +1,33 @@
+"
+I am a traverser that walks an object graph one node at a time, and I stream the nodes I visit.
+
+The graph is defined by `onNodeTraverse:`, which answers the next nodes of a node. The start objects are given with `on:startWith:` or `on:startWithAll:`. Use `next` and `hasNext` to step through the graph, or `run` to walk all of it. Messages such as `upTo:`, `select:`, `collect:` and `upToEnd` read the stream of visited nodes.
+
+## Life cycle
+
+1. A client creates me with `DeepTraverserWithoutAction new` and sets `onNodeTraverse:`.
+2. `on:startWith:` (or `on:startWithAll:`) sets the graph and the start objects, and keeps an initializer for `reset`.
+3. Each `next` picks the next node, records it as traversed and answers it. `run` calls `next` until `hasNext` is false.
+4. `DeepTraverserWithoutEdges` and `DeepTraverser` add actions on the nodes and on the edges.
+
+## Usage
+
+- I am stateful: a traversal uses up my stream. Call `reset`, or send `on:startWith:` again, to traverse the graph another time.
+
+## Variables
+
+### Instance variables
+
+- **object** (`Object`): the graph given to `on:startWith:`.
+- **onNodeTraverse** (`BlockClosure`): answers the next nodes of a node, set by `onNodeTraverse:`.
+- **objectsToTraverse** (`OrderedCollection of Object`): the nodes waiting to be picked.
+- **initializer** (`BlockClosure`): restarts the traversal, used by `reset`.
+- **current** (`Object`): the node being handled, nil before the first `next`.
+- **previous** (`Object`): the node handled before `current`.
+- **startObject** (`Object`): the start objects given to `on:startWith:`.
+- **expectedSize** (`Integer`): the size hint for the identity sets, 100 by default.
+- **traversedObjects** (`IdentitySet`): the nodes already picked.
+"
 Class {
 	#name : 'DeepTraverserWithoutAction',
 	#superclass : 'Object',
@@ -12,8 +42,9 @@ Class {
 		'expectedSize',
 		'traversedObjects'
 	],
-	#category : 'DeepTraverser',
-	#package : 'DeepTraverser'
+	#category : 'DeepTraverser-Core',
+	#package : 'DeepTraverser',
+	#tag : 'Core'
 }
 
 { #category : 'testing' }
@@ -77,7 +108,7 @@ DeepTraverserWithoutAction >> expectedSize [
 
 { #category : 'accessing' }
 DeepTraverserWithoutAction >> expectedSize: anNumber [
-	expectedSize := expectedSize
+	expectedSize := anNumber
 ]
 
 { #category : 'testing' }
@@ -287,10 +318,10 @@ DeepTraverserWithoutAction >> traverser: aBlock [
 
 { #category : 'streaming' }
 DeepTraverserWithoutAction >> upTo: anObject [
+
 	| newArray |
 	newArray := OrderedCollection new.
-	[ self hasNext and: [ (self next = anObject) not ] ] whileTrue: [ 
-		newArray add: current ].
+	[ self hasNext and: [ self next ~= anObject ] ] whileTrue: [ newArray add: current ].
 	^ newArray
 ]
 
