@@ -1,5 +1,11 @@
 "
-This is a test class for testing the behavior of DeepTraverser
+I test a `DeepTraverser` configured with custom actions, on graphs with cycles and collections of nodes.
+
+## Variables
+
+### Instance variables
+
+- **traverser** (`DeepTraverser`): the traverser under test, created in `setUp`.
 "
 Class {
 	#name : 'DeepCustomTraverserTest',
@@ -7,9 +13,9 @@ Class {
 	#instVars : [
 		'traverser'
 	],
-	#category : 'DeepTraverser-Tests-Tests',
+	#category : 'DeepTraverser-Tests-Graphs',
 	#package : 'DeepTraverser-Tests',
-	#tag : 'Tests'
+	#tag : 'Graphs'
 }
 
 { #category : 'running' }

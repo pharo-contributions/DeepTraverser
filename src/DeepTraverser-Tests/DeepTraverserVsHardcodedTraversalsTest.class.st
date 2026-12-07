@@ -1,9 +1,12 @@
+"
+I check that `deep:` traversals of the subclasses give the same results as the built-in `allSubclasses`.
+"
 Class {
 	#name : 'DeepTraverserVsHardcodedTraversalsTest',
 	#superclass : 'TestCase',
-	#category : 'DeepTraverser-Tests-Transformed-To-Examples',
+	#category : 'DeepTraverser-Tests-Extensions',
 	#package : 'DeepTraverser-Tests',
-	#tag : 'Transformed-To-Examples'
+	#tag : 'Extensions'
 }
 
 { #category : 'testing' }

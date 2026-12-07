@@ -1,3 +1,6 @@
+"
+I hold the examples of the DeepTraverser API. Each example is a method with the `example` pragma, and it checks its own result with assertions.
+"
 Class {
 	#name : 'DeepTraverserExamples',
 	#superclass : 'Object',
@@ -219,7 +222,7 @@ DeepTraverserExamples >> deepSelectCollectAs [
 	self assert: result = #( 3 ) asSet
 ]
 
-{ #category : 'utils' }
+{ #category : 'utilities' }
 DeepTraverserExamples >> deepTraverserOnGraph1 [
 
 	<example>
@@ -232,7 +235,7 @@ DeepTraverserExamples >> deepTraverserOnGraph1 [
 		  yourself
 ]
 
-{ #category : 'utils' }
+{ #category : 'utilities' }
 DeepTraverserExamples >> deepTraverserWithoutActionOnGraph1 [
 
 	<example>
@@ -245,7 +248,7 @@ DeepTraverserExamples >> deepTraverserWithoutActionOnGraph1 [
 		  yourself
 ]
 
-{ #category : 'utils' }
+{ #category : 'utilities' }
 DeepTraverserExamples >> deepTraverserWithoutEdgesOnGraph1 [
 
 	<example>
@@ -258,7 +261,7 @@ DeepTraverserExamples >> deepTraverserWithoutEdgesOnGraph1 [
 		  yourself
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'examples' }
 DeepTraverserExamples >> extensionVSFullDeclaration [
 
 	<example>
@@ -292,7 +295,7 @@ DeepTraverserExamples >> extensionVSFullDeclaration [
 	self assert: result1 = result4
 ]
 
-{ #category : 'utils' }
+{ #category : 'utilities' }
 DeepTraverserExamples >> graph1 [
 
 	<example>
@@ -306,7 +309,7 @@ DeepTraverserExamples >> graph1 [
 	^ graph
 ]
 
-{ #category : 'utils' }
+{ #category : 'utilities' }
 DeepTraverserExamples >> graph2 [
 
 	<example>
@@ -320,7 +323,7 @@ DeepTraverserExamples >> graph2 [
 	^ graph
 ]
 
-{ #category : 'utils' }
+{ #category : 'utilities' }
 DeepTraverserExamples >> graph3 [
 
 	<example>
@@ -334,7 +337,7 @@ DeepTraverserExamples >> graph3 [
 	^ graph
 ]
 
-{ #category : 'utils' }
+{ #category : 'utilities' }
 DeepTraverserExamples >> graph4 [
 
 	<example>
@@ -354,7 +357,7 @@ DeepTraverserExamples >> graph4 [
 	^ graph
 ]
 
-{ #category : 'utils' }
+{ #category : 'utilities' }
 DeepTraverserExamples >> graph5 [
 
 	<example>
@@ -369,7 +372,7 @@ DeepTraverserExamples >> graph5 [
 		  yourself
 ]
 
-{ #category : 'utils' }
+{ #category : 'utilities' }
 DeepTraverserExamples >> graph6 [
 
 	<example>
@@ -391,7 +394,7 @@ DeepTraverserExamples >> graph6 [
 		  yourself
 ]
 
-{ #category : 'utils' }
+{ #category : 'utilities' }
 DeepTraverserExamples >> nextElementsFor: each inGraph: graph [
 	^ graph at: each ifAbsent: [ #() ]
 ]
@@ -817,7 +820,6 @@ DeepTraverserExamples >> testTraversedNodesWithoutAllInGraph4 [
 
 	traversedNodes := traverser upToEnd.
 	self assert: traversedNodes = #( 0 1 2 3 4 5 6 7 8 9 10 ) asOrderedCollection.
-	nodesWithAction = #( 5 6 7 8 9 10 ) asOrderedCollection.
 
 	^ traversedNodes
 ]

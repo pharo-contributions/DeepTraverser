@@ -1,9 +1,12 @@
+"
+I test the traversals that start from nil, alone or in a collection.
+"
 Class {
 	#name : 'DeepTraverserUsescasesTest',
 	#superclass : 'DeepTraverserGraphTest',
-	#category : 'DeepTraverser-Tests-Transformed-To-Examples',
+	#category : 'DeepTraverser-Tests-Graphs',
 	#package : 'DeepTraverser-Tests',
-	#tag : 'Transformed-To-Examples'
+	#tag : 'Graphs'
 }
 
 { #category : 'tests' }

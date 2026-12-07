@@ -1,3 +1,24 @@
+"
+I am a traverser that also runs an action on each edge of an object graph. An edge goes from a node to a node that it reaches.
+
+I extend `DeepTraverserWithoutEdges` with `onEdgeAction:`. The edge action takes the two nodes of the edge, and it runs even when the target was already traversed. Edge actions run after the node actions, in a second phase, so the traversal can collect the relations of the graph.
+
+## Life cycle
+
+1. A client creates me with `DeepTraverser new`. The `deep:` extension methods of `Object`, `SequenceableCollection` and `HashedCollection` do the same.
+2. The client sets `onNodeTraverse:`, `on:startWith:`, `onNodeAction:` and `onEdgeAction:`, then sends `run`.
+
+## Examples
+
+Check `DeepTraverserExamples` for examples.
+
+## Variables
+
+### Instance variables
+
+- **onEdgeAction** (`BlockClosure`): the action run on each edge, set by `onEdgeAction:`.
+- **edgesToAction** (`IdentityDictionary of OrderedCollection of Association`): the edges waiting for their action phase, keyed by the node that releases them.
+"
 Class {
 	#name : 'DeepTraverser',
 	#superclass : 'DeepTraverserWithoutEdges',
@@ -5,8 +26,9 @@ Class {
 		'onEdgeAction',
 		'edgesToAction'
 	],
-	#category : 'DeepTraverser',
-	#package : 'DeepTraverser'
+	#category : 'DeepTraverser-Core',
+	#package : 'DeepTraverser',
+	#tag : 'Core'
 }
 
 { #category : 'private' }

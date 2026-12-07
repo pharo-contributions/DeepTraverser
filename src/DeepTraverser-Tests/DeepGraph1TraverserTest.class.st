@@ -1,9 +1,12 @@
+"
+I test a traversal of a small graph where node 4 links to itself.
+"
 Class {
 	#name : 'DeepGraph1TraverserTest',
 	#superclass : 'DeepTraverserGraphTest',
-	#category : 'DeepTraverser-Tests-Transformed-To-Examples',
+	#category : 'DeepTraverser-Tests-Graphs',
 	#package : 'DeepTraverser-Tests',
-	#tag : 'Transformed-To-Examples'
+	#tag : 'Graphs'
 }
 
 { #category : 'running' }

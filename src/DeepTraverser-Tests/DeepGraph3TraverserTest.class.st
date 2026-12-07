@@ -1,9 +1,12 @@
+"
+I test a traversal of a larger graph with a cycle between nodes 5 and 6.
+"
 Class {
 	#name : 'DeepGraph3TraverserTest',
 	#superclass : 'DeepTraverserGraphTest',
-	#category : 'DeepTraverser-Tests-Transformed-To-Examples',
+	#category : 'DeepTraverser-Tests-Graphs',
 	#package : 'DeepTraverser-Tests',
-	#tag : 'Transformed-To-Examples'
+	#tag : 'Graphs'
 }
 
 { #category : 'running' }

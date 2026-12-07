@@ -1,12 +1,21 @@
+"
+I test the traversals on a tree-shaped graph with a few cycles, and on the class hierarchy against the built-in `allSubclasses`.
+
+## Variables
+
+### Instance variables
+
+- **tree** (`Dictionary of Character to Array`): the tree-shaped test graph, built in `setUp`.
+"
 Class {
 	#name : 'DeepTreeGraphTraverserTest',
 	#superclass : 'DeepTraverserGraphTest',
 	#instVars : [
 		'tree'
 	],
-	#category : 'DeepTraverser-Tests-Transformed-To-Examples',
+	#category : 'DeepTraverser-Tests-Graphs',
 	#package : 'DeepTraverser-Tests',
-	#tag : 'Transformed-To-Examples'
+	#tag : 'Graphs'
 }
 
 { #category : 'private' }

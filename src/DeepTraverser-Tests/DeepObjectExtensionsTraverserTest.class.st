@@ -1,12 +1,12 @@
 "
-Tests the Object extensions related to the traverser
+I test the `deep:` and `withDeep:` extension messages of `Object`, `SequenceableCollection` and `HashedCollection`, such as `deep:do:` and `deep:flatCollect:`.
 "
 Class {
 	#name : 'DeepObjectExtensionsTraverserTest',
 	#superclass : 'DeepTraverserGraphTest',
-	#category : 'DeepTraverser-Tests-Transformed-To-Examples',
+	#category : 'DeepTraverser-Tests-Extensions',
 	#package : 'DeepTraverser-Tests',
-	#tag : 'Transformed-To-Examples'
+	#tag : 'Extensions'
 }
 
 { #category : 'tests' }

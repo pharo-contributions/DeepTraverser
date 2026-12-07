@@ -1,12 +1,21 @@
+"
+I am the base class of the traverser tests. My subclasses set `graph` in `setUp`, a dictionary from each node to its next nodes. `testImplementations` checks that every subclass of `DeepTraverserWithoutAction` gives the same result on that graph.
+
+## Variables
+
+### Instance variables
+
+- **graph** (`Dictionary of Object to Array`): the nodes of the test graph and their next nodes.
+"
 Class {
 	#name : 'DeepTraverserGraphTest',
 	#superclass : 'TestCase',
 	#instVars : [
 		'graph'
 	],
-	#category : 'DeepTraverser-Tests-Transformed-To-Examples',
+	#category : 'DeepTraverser-Tests-Graphs',
 	#package : 'DeepTraverser-Tests',
-	#tag : 'Transformed-To-Examples'
+	#tag : 'Graphs'
 }
 
 { #category : 'testing' }

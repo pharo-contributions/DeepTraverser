@@ -1,9 +1,12 @@
+"
+I test a traversal of a graph where node 4 is reached from two paths.
+"
 Class {
 	#name : 'DeepGraph2TraverserTest',
 	#superclass : 'DeepTraverserGraphTest',
-	#category : 'DeepTraverser-Tests-Transformed-To-Examples',
+	#category : 'DeepTraverser-Tests-Graphs',
 	#package : 'DeepTraverser-Tests',
-	#tag : 'Transformed-To-Examples'
+	#tag : 'Graphs'
 }
 
 { #category : 'running' }
