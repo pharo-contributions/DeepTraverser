@@ -13,30 +13,23 @@ BaselineOfDeepTraverser >> baseline: spec [
 
 	<baseline>
 	spec for: #common do: [ "Packages"
-			spec
-				package: 'DeepTraverser';
-				package: 'DeepTraverser-Examples' with: [ spec requires: #( 'DeepTraverser' ) ];
-				package: 'DeepTraverser-Tests' with: [ spec requires: #( 'DeepTraverser' ) ]. "Groups"
-			spec
-				group: 'default' with: #( 'Core' 'Tests' 'Examples' );
-				group: 'Core' with: #( 'DeepTraverser' );
-				group: 'Examples' with: #( 'DeepTraverser-Examples' );
-				group: 'Tests' with: #( 'DeepTraverser-Tests' ) ].
+		spec
+			package: 'DeepTraverser';
+			package: 'DeepTraverser-Tests' with: [ spec requires: #( 'DeepTraverser' ) ]. "Groups"
+		"The Examples group is kept for compatibility: the examples are in the DeepTraverser package. Remove the group in the next major release."
+		spec
+			group: 'default' with: #( 'Core' 'Tests' 'Examples' );
+			group: 'Core' with: #( 'DeepTraverser' );
+			group: 'Examples' with: #( 'DeepTraverser' );
+			group: 'Tests' with: #( 'DeepTraverser-Tests' ) ].
 
 	spec for: (self pharoVersionsFrom: 9) do: [
-			spec package: 'DeepTraverser-Spec' with: [ spec requires: #( 'DeepTraverser' ) ].
-			spec group: 'Core' with: #( 'DeepTraverser-Spec' ) ].
+		spec package: 'DeepTraverser-Spec' with: [ spec requires: #( 'DeepTraverser' ) ].
+		spec group: 'Core' with: #( 'DeepTraverser-Spec' ) ].
 
 	spec for: #( #'pharo6.x' #'pharo7.x' #'pharo8.x' ) do: [
-			spec package: 'DeepTraverser-GT' with: [ spec requires: #( 'DeepTraverser' ) ].
-			spec group: 'Core' with: #( 'DeepTraverser-GT' ) ]
-]
-
-{ #category : 'dependencies' }
-BaselineOfDeepTraverser >> gtToolkitExamplesEngine: spec [
-	spec
-		baseline: 'GToolkitExamplesEngine'
-		with: [ spec repository: 'github://feenkcom/gtoolkit-examples/src' ]
+		spec package: 'DeepTraverser-GT' with: [ spec requires: #( 'DeepTraverser' ) ].
+		spec group: 'Core' with: #( 'DeepTraverser-GT' ) ]
 ]
 
 { #category : 'baselines' }
